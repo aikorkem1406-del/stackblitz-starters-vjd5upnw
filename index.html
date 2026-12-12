@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Учебный фан-сайт Айкоркем о мире фильма Аватар и планете Пандора."
+    />
+    <meta name="theme-color" content="#071A24" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="preload" as="image" href="https://images.unsplash.com/photo-1448375240586-882707db888b?w=1200&q=70&fm=webp" fetchpriority="high" />
+
+    <title>Пандора глазами Айкоркем</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=BBH+Bogle&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+
+    <!-- Подключение Google Fonts с поддержкой кириллицы -->
+
+    
+  </head>
+
+  <body>
+    <!-- ШАПКА САЙТА -->
+    <header class="header" id="top">
+      <div class="header-inner">
+        <a href="#top" class="logo">PANDORA / АЙКОРКЕМ</a>
+
+        <nav class="navigation" aria-label="Главное меню">
+          <a href="#about">О Пандоре</a>
+          <a href="#characters">Персонажи</a>
+          <a href="#gallery">Природа</a>
+          <a href="#ending">Итог</a>
+        </nav>
+
+        <button
+          class="theme-button"
+          id="themeToggle"
+          type="button"
+          aria-pressed="false"
+        >
+          ☀ Светлая тема
+        </button>
+      </div>
+    </header>
+
+    <!-- ОСНОВНОЕ СОДЕРЖИМОЕ -->
+    <main>
+      <!-- БЛОК 1: ГЛАВНЫЙ ЭКРАН -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container">
+          <div class="hero-content">
+            <p class="eyebrow">Добро пожаловать на Пандору</p>
+
+            <h1 id="hero-title">Что скрывается в лесах Пандоры?</h1>
+
+            <p>
+              Светящиеся растения, огромные деревья и летающие горы — здесь
+              хочется рассмотреть каждую деталь. Этот сайт поможет познакомиться
+              с миром «Аватара».
+            </p>
+
+            <a href="#about" class="primary-button"> Начать знакомство </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- БЛОК 2: ОПИСАНИЕ ПАНДОРЫ -->
+      <section class="content-section pandora-section" id="about">
+        <div class="container pandora-content">
+          <div>
+            <p class="section-label">01 / Мир фильма</p>
+
+            <h2 class="section-title">Пандора — больше, чем красивый фон</h2>
+
+            <p class="section-description">
+              Пандора — вымышленный спутник газового гиганта. Её природа играет
+              важную роль в истории: лес становится домом, который герои
+              стараются защитить.
+            </p>
+
+            <div class="fact">
+              Пандора — это фантастический мир, в котором природа, живые
+              существа и культура на'ви тесно связаны друг с другом.
+            </div>
+          </div>
+
+          <div
+            class="pandora-visual"
+            role="img"
+            aria-label="Густой зелёный лес с высокими деревьями"
+          ></div>
+        </div>
+      </section>
+
+      <!-- БЛОК 3: ПЕРСОНАЖИ -->
+      <section class="content-section characters-section" id="characters">
+        <div class="container">
+          <p class="section-label">02 / Главные герои</p>
+          <h2 class="section-title">Кто помогает нам понять этот мир?</h2>
+          <p class="section-description">
+            История Пандоры раскрывается через разных персонажей. У каждого из
+            них свой взгляд на этот удивительный мир.
+          </p>
+
+          <div class="character-grid">
+            <article class="character-card" data-character="jake" tabindex="0" role="button" aria-haspopup="dialog">
+              <div class="character-number">01</div>
+              <h3>Джейк Салли</h3>
+              <p>Бывший морской пехотинец, который знакомится с миром Пандоры.</p>
+              <span class="source-link">Подробнее →</span>
+            </article>
+
+            <article class="character-card" data-character="neytiri" tabindex="0" role="button" aria-haspopup="dialog">
+              <div class="character-number">02</div>
+              <h3>Нейтири</h3>
+              <p>Воительница народа на'ви, которая помогает Джейку понять Пандору.</p>
+              <span class="source-link">Подробнее →</span>
+            </article>
+
+            <article class="character-card" data-character="grace" tabindex="0" role="button" aria-haspopup="dialog">
+              <div class="character-number">03</div>
+              <h3>Грейс Огустин</h3>
+              <p>Учёная, изучающая природу и жизнь на Пандоре.</p>
+              <span class="source-link">Подробнее →</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ВСПЛЫВАЮЩЕЕ ОКНО ПЕРСОНАЖА -->
+      <div class="modal-overlay" id="characterModal" aria-hidden="true">
+        <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modalName">
+          <button class="modal-close" type="button" data-close-modal aria-label="Закрыть окно">×</button>
+          <div class="modal-content">
+            <p class="section-label">ПЕРСОНАЖ АВАТАРА</p>
+            <h2 id="modalName"></h2>
+            <p id="modalDescription"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- БЛОК 4: ФОТОГАЛЕРЕЯ -->
+      <section class="content-section gallery-section" id="gallery">
+        <div class="container">
+          <p class="section-label">03 / Вдохновение природой</p>
+
+          <h2 class="section-title">
+            Три земных пейзажа, которые напоминают Пандору
+          </h2>
+
+          <p class="section-description">
+            Эти фотографии сделаны на Земле. Туманный лес, водопад и густая
+            зелень помогают представить атмосферу фантастического мира. Это
+            фотографии природы, а не кадры из фильма.
+          </p>
+
+          <div class="gallery-grid">
+            <!-- ФОТОГРАФИЯ 1: ЛЕС -->
+            <article class="gallery-card">
+              <img
+                src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=800&q=70&fm=webp"
+                srcset="https://images.unsplash.com/photo-1448375240586-882707db888b?w=480&q=65&fm=webp 480w, https://images.unsplash.com/photo-1448375240586-882707db888b?w=800&q=70&fm=webp 800w, https://images.unsplash.com/photo-1448375240586-882707db888b?w=1200&q=72&fm=webp 1200w"
+                sizes="(max-width: 560px) 100vw, (max-width: 850px) 50vw, 33vw"
+                alt="Тёмный густой лес, в котором солнечный свет проходит сквозь туман между деревьями"
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+              />
+
+              <div class="gallery-info">
+                <h3>Туманный лес</h3>
+                <p>
+                  Атмосфера таинственного леса, где за каждым деревом может
+                  скрываться что-то необычное.
+                </p>
+                <a
+                  class="source-link"
+                  href="https://unsplash.com/s/photos/forest-fog"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Источник фотографии — Unsplash
+                </a>
+              </div>
+            </article>
+
+            <!-- ФОТОГРАФИЯ 2: ВОДОПАД -->
+            <article class="gallery-card">
+              <img
+                src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=800&q=70&fm=webp"
+                srcset="https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=480&q=65&fm=webp 480w, https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=800&q=70&fm=webp 800w, https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=1200&q=72&fm=webp 1200w"
+                sizes="(max-width: 560px) 100vw, (max-width: 850px) 50vw, 33vw"
+                alt="Высокий водопад, падающий с зелёного скалистого уступа в природный водоём"
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+              />
+
+              <div class="gallery-info">
+                <h3>Сила водопада</h3>
+                <p>
+                  Вода и скалы напоминают о разнообразии природных ландшафтов.
+                </p>
+                <a
+                  class="source-link"
+                  href="https://unsplash.com/photos/a-waterfall-with-a-large-amount-of-water-coming-out-of-it-G5m2WHalihU"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Источник фотографии — Unsplash
+                </a>
+              </div>
+            </article>
+
+            <!-- ФОТОГРАФИЯ 3: ТРОПИЧЕСКАЯ ЗЕЛЕНЬ -->
+            <article class="gallery-card">
+              <img
+                src="https://images.unsplash.com/photo-1511497584788-876760111969?w=800&q=70&fm=webp"
+                srcset="https://images.unsplash.com/photo-1511497584788-876760111969?w=480&q=65&fm=webp 480w, https://images.unsplash.com/photo-1511497584788-876760111969?w=800&q=70&fm=webp 800w, https://images.unsplash.com/photo-1511497584788-876760111969?w=1200&q=72&fm=webp 1200w"
+                sizes="(max-width: 560px) 100vw, (max-width: 850px) 50vw, 33vw"
+                alt="Густая тропическая растительность с множеством зелёных листьев и высокими деревьями"
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+              />
+
+              <div class="gallery-info">
+                <h3>Мир зелени</h3>
+                <p>
+                  Многообразие листьев и растений помогает представить богатую
+                  природу Пандоры.
+                </p>
+                <a
+                  class="source-link"
+                  href="https://unsplash.com/photos/dense-palm-fronds-in-tropical-forest-O07o2Cd_vX0"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Источник фотографии — Unsplash
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- БЛОК 5: ЗАКЛЮЧЕНИЕ -->
+      <section class="final-section" id="ending">
+        <div class="container">
+          <span class="final-mark">✦</span>
+
+          <p class="section-label">04 / Главная мысль</p>
+
+          <h2 class="section-title">Что остаётся после финальных титров?</h2>
+
+          <p class="section-description">
+            «Аватар» предлагает подумать о том, как мы относимся к чужому дому и
+            природе. Технологии дают людям возможности, но сами по себе не учат
+            ответственности.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer>
+      <p>
+        Учебный фан-сайт Айкоркем. Неофициальный проект по мотивам «Аватара».
+      </p>
+      <p>© 2026 Pandora глазами Айкоркем</p>
+    </footer>
+
+    <!-- КНОПКА ВОЗВРАТА НАВЕРХ -->
+    <button
+      class="back-to-top"
+      id="backToTop"
+      type="button"
+      aria-label="Вернуться наверх"
+      title="Наверх"
+    >
+      ↑
+    </button>
+
+    
+    <script src="script.js" defer></script>
+  </body>
+</html>
